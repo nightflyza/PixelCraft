@@ -20,7 +20,7 @@ $colorMap = $pixelCraft->getColorMap(false);
 foreach ($colorMap as $x => $ys) {
     foreach ($ys as $y => $color) {
         $brightness = $pixelCraft->rgbToBrightness($color);
-        $charIndex = floor(($brightness * $len) / 255);
+        $charIndex = (int) floor(($brightness * $len-1) / 255);
         $result .= $charMap[$charIndex].' ';
     }
     $result .= PHP_EOL;
