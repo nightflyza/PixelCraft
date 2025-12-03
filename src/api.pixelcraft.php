@@ -371,8 +371,9 @@ class PixelCraft {
                     $result = $saveFunctionName($this->image, $fileName);
                 }
 
-                //memory free
-                imagedestroy($this->image);
+                if (phpversion() < '8.0.0') {
+                    imagedestroy($this->image);
+                }
 
                 //droppin image props
                 $this->imageWidth = 0;
@@ -412,8 +413,9 @@ class PixelCraft {
                 }
                 $result = $saveFunctionName($this->image, null, $this->quality);
 
-                //memory free
-                imagedestroy($this->image);
+                if (phpversion() < '8.0.0') {
+                    imagedestroy($this->image);
+                }
 
                 //droppin image props
                 $this->imageWidth = 0;
